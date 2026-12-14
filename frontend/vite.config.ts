@@ -45,15 +45,17 @@ function namaaOffline(): Plugin {
         }
       };
       walk(path.resolve(import.meta.dirname, 'public'));
-      // GitHub Pages: serve the app shell for unknown paths too
-      const indexAsset = bundle['index.html'];
-      if (indexAsset && indexAsset.type === 'asset') this.emitFile({ type: 'asset', fileName: '404.html', source: indexAsset.source });
       const version = Date.now().toString(36);
       this.emitFile({
         type: 'asset',
         fileName: 'precache-manifest.json',
         source: JSON.stringify({ version, base: BASE, files: [...files].sort() }),
       });
+    },
+    closeBundle() {
+      // GitHub Pages: serve the app shell for unknown paths too
+      const out = path.resolve(import.meta.dirname, 'dist');
+      if (fs.existsSync(path.join(out, 'index.html'))) fs.copyFileSync(path.join(out, 'index.html'), path.join(out, '404.html'));
     },
   };
 }
