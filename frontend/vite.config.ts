@@ -45,6 +45,9 @@ function namaaOffline(): Plugin {
         }
       };
       walk(path.resolve(import.meta.dirname, 'public'));
+      // GitHub Pages: serve the app shell for unknown paths too
+      const indexAsset = bundle['index.html'];
+      if (indexAsset && indexAsset.type === 'asset') this.emitFile({ type: 'asset', fileName: '404.html', source: indexAsset.source });
       const version = Date.now().toString(36);
       this.emitFile({
         type: 'asset',
