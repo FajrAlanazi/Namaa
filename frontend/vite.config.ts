@@ -44,7 +44,7 @@ function namaaOffline(): Plugin {
           else if (e.name !== 'sw.js') files.add(r);
         }
       };
-      walk(path.resolve(__dirname, 'public'));
+      walk(path.resolve(import.meta.dirname, 'public'));
       const version = Date.now().toString(36);
       this.emitFile({
         type: 'asset',
