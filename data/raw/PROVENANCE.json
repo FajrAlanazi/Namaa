@@ -1,0 +1,58 @@
+{
+  "open_meteo_arar_daily_2023_2024.csv": {
+    "rows": 731,
+    "source": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis)",
+    "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.9753&longitude=41.0381&start_date=2023-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,wind_speed_10m_mean,shortwave_radiation_sum,precipitation_sum,et0_fao_evapotranspiration&wind_speed_unit=ms&timezone=Asia%2FRiyadh",
+    "imported_range": "2023-01-01..2024-12-31",
+    "grid_cell": {
+      "lat": 30.966606,
+      "lon": 41.0545,
+      "elevation_m": 548
+    },
+    "license": "CC BY 4.0 (Open-Meteo data terms)",
+    "verification": "per-year column sums match API response",
+    "columns": [
+      "tmax_c",
+      "tmin_c",
+      "rh_mean_pct",
+      "wind10_ms",
+      "rs_mj_m2",
+      "precip_mm",
+      "et0_fao_openmeteo_mm"
+    ],
+    "sha256": "369a4e719ffa8039540b4354974f006e5d0f2b1a6b306ec9d581cef0f8897ade"
+  },
+  "wq_liu_2021.csv": {
+    "rows": 378,
+    "source": "Liu et al. (2021) groundwater dataset as distributed with WQChartPy",
+    "repo": "https://github.com/jyangfsu/WQChartPy",
+    "commit": "2bff20305714d0bc13401f0094fabfa399fa0886",
+    "license": "GPL-3.0 (WQChartPy repository)",
+    "sha256": "7e89b5731890feff2fa1e73ad8cc25d26cfa1ba9c7f34832d5098242ce9506fa"
+  },
+  "wq_yang_2020.csv": {
+    "rows": 1184,
+    "source": "Yang et al. (2020) groundwater dataset as distributed with WQChartPy",
+    "repo": "https://github.com/jyangfsu/WQChartPy",
+    "commit": "2bff20305714d0bc13401f0094fabfa399fa0886",
+    "license": "GPL-3.0 (WQChartPy repository)",
+    "sha256": "ff31c5d61e25db9280453a8da39543347c9e3c5afeb39da5e45ca444796c8932"
+  },
+  "wq_moreno_merino_2021.csv": {
+    "rows": 2124,
+    "source": "Moreno Merino et al. (2021) dataset as distributed with WQChartPy",
+    "repo": "https://github.com/jyangfsu/WQChartPy",
+    "commit": "2bff20305714d0bc13401f0094fabfa399fa0886",
+    "license": "GPL-3.0 (WQChartPy repository)",
+    "sha256": "d5784e7a637afdc527c52e1c052142adcf6bc04d187bda33d46e27e5a0456910"
+  },
+  "ecoirrigate_kolkata_unified_dataset.csv": {
+    "rows": 21312,
+    "source": "EcoIrrigate multi-sensor soil moisture dataset (Kolkata, Jan-Apr 2025)",
+    "repo": "https://github.com/spyder0010/EcoIrrigate",
+    "commit": "943a714f1e09d0101168ae961edd7046795aa039",
+    "doi": "10.17632/8x4v7yy3ds.1",
+    "license": "see Mendeley Data record (DOI)",
+    "sha256": "9368994b4b70b48b3f953bdfe757b5481e5568764c49be4d4a4029a868ba7799"
+  }
+}

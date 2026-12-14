@@ -1,0 +1,39 @@
+{
+  "name": "namaa-control-room",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Namaa (نماء) — Bio-flocculants & Smart Irrigation SCADA control room. Designed and developed by Fajr Atif Alanazi, Northern Border University.",
+  "author": "Fajr Atif Alanazi <imFajrAtif@gmail.com>",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test:parity": "node scripts/parity-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.91.0",
+    "mqtt": "^5.17.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.17.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
