@@ -2,9 +2,7 @@
   "name": "namaa-control-room",
   "private": true,
   "version": "1.0.0",
-  "description": "Namaa (نماء) — Bio-flocculants & Smart Irrigation SCADA control room. Designed and developed by Fajr Atif Alanazi, Northern Border University.",
-  "author": "Fajr Atif Alanazi <imFajrAtif@gmail.com>",
-  "license": "UNLICENSED",
+  "description": "Namaa (نماء) — Bio-flocculants & Smart Irrigation SCADA control room (offline, AI closed loop).",
   "type": "module",
   "scripts": {
     "dev": "vite",

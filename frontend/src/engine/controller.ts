@@ -1,5 +1,5 @@
 /**
- * Namaa — closed-loop control logic (patent-pending system logic, Fajr Atif Alanazi).
+ * Namaa — closed-loop control logic.
  * Dual-channel compliance decision, bio-dosing optimiser, dilution blend, priority irrigation allocation.
  */
 import { S, turbidityRemoval, waterRecovery, type FlocKey } from './physics';

@@ -1,4 +1,4 @@
-/** Namaa (نماء) — control-room shell. IBM Carbon Gray 100 + ISA-101. Designed & developed by Fajr Atif Alanazi. */
+/** Namaa (نماء) — SCADA operations shell. IBM Carbon Gray 100 + ISA-101 high-performance HMI. */
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useNamaa } from './store';
 import { openDatabase } from './db/database';
@@ -11,26 +11,20 @@ import Overview from './views/Overview';
 import Compliance from './views/Compliance';
 import Irrigation from './views/Irrigation';
 import Stream from './views/Stream';
-import Audit from './views/Audit';
 import Simulator from './views/Simulator';
 import IoTHub from './views/IoTHub';
 import Reports from './views/Reports';
-import Security from './views/Security';
-import About from './views/About';
 
 declare const __NAMAA_BASE__: string;
 
 const VIEWS: { key: string; code: string; ar: string; en: string; el: () => ReactNode }[] = [
-  { key: 'overview', code: '01', ar: 'غرفة التحكم ومخطط الأنابيب', en: 'Control room · P&ID', el: () => <Overview /> },
-  { key: 'compliance', code: '02', ar: 'بوابة المطابقة التنظيمية', en: 'Compliance gate', el: () => <Compliance /> },
-  { key: 'irrigation', code: '03', ar: 'الري الدقيق والأولويات', en: 'Precision irrigation', el: () => <Irrigation /> },
+  { key: 'overview', code: '01', ar: 'غرفة التحكم · P&ID', en: 'Control room · P&ID', el: () => <Overview /> },
+  { key: 'compliance', code: '02', ar: 'بوابة المطابقة', en: 'Compliance gate', el: () => <Compliance /> },
+  { key: 'irrigation', code: '03', ar: 'الري الدقيق', en: 'Precision irrigation', el: () => <Irrigation /> },
   { key: 'stream', code: '04', ar: 'ضخ البيانات الحية', en: 'Live database feed', el: () => <Stream /> },
-  { key: 'audit', code: '05', ar: 'تدقيق التدريب ٨٠/٢٠', en: 'AI 80/20 audit', el: () => <Audit /> },
-  { key: 'simulator', code: '06', ar: 'محاكاة الأتمتة', en: 'Automation simulator', el: () => <Simulator /> },
-  { key: 'iot', code: '07', ar: 'الهاردوير والحساسات', en: 'Hardware & IoT hub', el: () => <IoTHub /> },
-  { key: 'reports', code: '08', ar: 'تقارير الورديات', en: 'Shift reports', el: () => <Reports /> },
-  { key: 'security', code: '09', ar: 'الأمن السيبراني والحماية', en: 'Security & IP', el: () => <Security /> },
-  { key: 'about', code: '10', ar: 'عن نماء والمصادر', en: 'About & sources', el: () => <About /> },
+  { key: 'simulator', code: '05', ar: 'محاكاة الأتمتة', en: 'Automation simulator', el: () => <Simulator /> },
+  { key: 'iot', code: '06', ar: 'الهاردوير والحساسات', en: 'Hardware & IoT hub', el: () => <IoTHub /> },
+  { key: 'reports', code: '07', ar: 'تقارير الورديات', en: 'Shift reports', el: () => <Reports /> },
 ];
 
 function LangToggle() {
@@ -79,7 +73,6 @@ function Login({ onDone }: { onDone: () => void }) {
             <Btn type="submit">{L('دخول', 'Sign in')}</Btn>
           </form>
         </div>
-        <div className="border-t border-line px-4 py-2 text-[11px] text-ink3">{L('تصميم وتطوير: فجر عاطف العنزي — جامعة الحدود الشمالية', 'Designed & developed by Fajr Atif Alanazi — Northern Border University')}</div>
       </div>
     </div>
   );
@@ -155,8 +148,6 @@ export default function App() {
           ))}
           <div className="mt-4 border-t border-line px-3 pt-3 text-[11px] leading-relaxed text-ink3">
             <div className="text-ink2">{session.displayName}</div><div>{roleLabel(lang, session.role)}</div>
-            <div className="mt-3">{L('تصميم وتطوير', 'Designed & developed by')}</div><div className="text-ink2">{L('فجر عاطف العنزي', 'Fajr Atif Alanazi')}</div>
-            <div>{L('جامعة الحدود الشمالية — مركز أبحاث التعدين', 'NBU — Mining Research Center')}</div>
           </div>
         </nav>
         <main className="min-w-0 flex-1 p-3 pb-24 lg:pb-6">

@@ -159,9 +159,7 @@ def main():
     irr = irrigation_log(stream)
     con = sqlite3.connect(DB)
     metrics = json.load(open(os.path.join(GEN, "metrics.json")))
-    meta = {"project": "Namaa (نماء) — Bio-flocculants & Smart Irrigation", "author": "Fajr Atif Alanazi",
-            "institution": "Northern Border University — Industrial Engineering Dept. & Mining Research Center",
-            "supervisor": "Dr. Mouna Ettoumi", "db_version": "1.0.0", "built_utc": pd.Timestamp.now("UTC").isoformat(),
+    meta = {"system": "Namaa (نماء) — Bio-flocculants & Smart Irrigation SCADA", "system_tag": "SYS // NAMAA-01", "db_version": "1.1.0", "built_utc": pd.Timestamp.now("UTC").isoformat(),
             "provenance_note": "Tables suffixed _real hold unmodified public data; sensor_stream is derived from them with Namaa lab ratios; nothing in this database is a field measurement from a Namaa site."}
     pd.DataFrame(list(meta.items()), columns=["key", "value"]).to_sql("meta", con, index=False)
     std_rows = []

@@ -2,8 +2,6 @@
 Namaa (نماء) — single source of truth for every constant used by the ML pipeline
 and (via the exported standards.json) by the browser application.
 
-Author: Fajr Atif Alanazi — Industrial Engineering Dept. & Mining Research Center,
-Northern Border University, Arar, Saudi Arabia.
 
 Every numeric value below carries a `source` key. Values marked
 "assumption" are engineering/modelling assumptions of the Namaa team and are
@@ -19,8 +17,8 @@ SOURCES = {
     "MWE_EXEC": "Ministry of Water & Electricity — Executive Regulations of the Law of Treated Sewage Water and its Reuse (Tables 2-5) — FAOLEX sau165261E",
     "FAO29": "FAO Irrigation & Drainage Paper 29 Rev.1 (Ayers & Westcot, 1985) — Table 1 & Table 2",
     "FAO56": "FAO Irrigation & Drainage Paper 56 (Allen et al., 1998) — Eq. 6, Tables 11, 12, 19, 22",
-    "NAMAA_LAB": "Namaa / Mining Research Center NBU laboratory results (Ettoumi et al. 2025, 2026; team deliverable Nov 2026)",
-    "ASSUMPTION": "Namaa engineering assumption (not a regulation, not a measurement) — replace with site data",
+    "NAMAA_LAB": "Namaa laboratory results (Ettoumi et al. 2025, 2026)",
+    "ASSUMPTION": "Engineering assumption (not a regulation, not a measurement) — replace with site data",
 }
 
 # Gate A = irrigation-grade water. Strictest intersection of MEWA and FAO-29

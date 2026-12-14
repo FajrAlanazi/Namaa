@@ -22,7 +22,7 @@ const P = require(findJs('engine/physics.js'));
 const I = require(findJs('engine/inference.js'));
 const fx = JSON.parse(fs.readFileSync(path.join(here, 'parity_fixtures.json'), 'utf8'));
 
-const LICENCE = ['NAMAA', 'NBU-MRC', ['FAJR', 'ATIF', 'ALANAZI'].join('-'), String(2026)].join('|');
+const LICENCE = ['NAMAA', 'SYS', ['NAMAA', '01'].join('-'), String(2026)].join('|');
 function decrypt(name) {
   const env = JSON.parse(fs.readFileSync(path.join(root, 'public/models', `${name}.enc.json`), 'utf8'));
   const key = crypto.pbkdf2Sync(LICENCE, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256');

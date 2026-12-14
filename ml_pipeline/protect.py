@@ -1,5 +1,5 @@
 """
-Namaa — algorithm / IP protection for shipped model artefacts.
+Namaa — encryption of shipped model artefacts.
 gzip -> AES-256-GCM, key = PBKDF2-HMAC-SHA256(deployment licence, random salt, 150 000 iterations).
 The browser decrypts in memory only (WebCrypto) after the licence/deployment check in licence.ts.
 
@@ -14,12 +14,14 @@ from cryptography.hazmat.primitives import hashes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, "frontend", "public", "models")
-LICENCE = "NAMAA|NBU-MRC|FAJR-ATIF-ALANAZI|2026"   # must equal frontend/src/security/licence.ts
+LICENCE = "NAMAA|SYS|NAMAA-01|2026"   # must equal frontend/src/security/licence.ts
 ITER = 150_000
 
 
 def encrypt_file(name):
     src = os.path.join(MODELS, name + ".json")
+    if not os.path.exists(src):  # re-encrypt from the retained plain export
+        src = os.path.join(ROOT, "data", "processed", name + ".plain.json")
     raw = open(src, "rb").read()
     salt, iv = os.urandom(16), os.urandom(12)
     key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(LICENCE.encode())
@@ -29,7 +31,9 @@ def encrypt_file(name):
            "ct": base64.b64encode(ct).decode()}
     with open(os.path.join(MODELS, name + ".enc.json"), "w") as f:
         json.dump(env, f)
-    os.replace(src, os.path.join(ROOT, "data", "processed", name + ".plain.json"))
+    dst = os.path.join(ROOT, "data", "processed", name + ".plain.json")
+    if os.path.abspath(src) != os.path.abspath(dst):
+        os.replace(src, dst)
     print(name, len(raw), "->", os.path.getsize(os.path.join(MODELS, name + ".enc.json")))
 
 

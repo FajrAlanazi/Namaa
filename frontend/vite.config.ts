@@ -1,4 +1,4 @@
-// Namaa (نماء) — build configuration · Fajr Atif Alanazi
+// Namaa (نماء) — build configuration
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
@@ -61,7 +61,7 @@ export default defineConfig({
   define: { __NAMAA_BASE__: JSON.stringify(BASE), __NAMAA_REPO__: JSON.stringify(REPO_NAME) },
   build: {
     target: 'es2020',
-    sourcemap: false, // no source maps shipped (IP protection)
+    sourcemap: false, // no source maps shipped
     chunkSizeWarningLimit: 1500,
     assetsInlineLimit: 0,
   },

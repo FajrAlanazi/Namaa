@@ -1,4 +1,4 @@
-/** Namaa (نماء) — entry point · Fajr Atif Alanazi, Northern Border University. */
+/** Namaa (نماء) — entry point. */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/ibm-plex-sans-arabic/400.css';

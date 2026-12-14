@@ -1,7 +1,6 @@
 /**
  * Namaa (نماء) — deterministic physics & regulatory logic.
  * 1:1 mirror of ml_pipeline/physics.py (verified by scripts/parity-test.mjs).
- * Author: Fajr Atif Alanazi.
  */
 import STD from '../generated/standards.json';
 

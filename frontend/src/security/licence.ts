@@ -1,5 +1,5 @@
 /**
- * Namaa — deployment licence & model-artefact protection (IP layer).
+ * Namaa — deployment-origin check & model-artefact encryption.
  * Models ship as gzip + AES-256-GCM envelopes (ml_pipeline/protect.py). They are decrypted in memory only,
  * after the deployment origin is verified. Honest limitation: a fully offline static app must carry its key,
  * so this deters scraping/copying and proves provenance; it is not server-grade secrecy.
@@ -9,7 +9,7 @@ import { b64ToBytes } from './crypto';
 import type { NamaaModel } from '../engine/inference';
 
 // Split + reassembled at runtime so the licence string is not a single greppable literal in the bundle.
-const PARTS = ['NAMAA', 'NBU-MRC', ['FAJR', 'ATIF', 'ALANAZI'].join('-'), String(2026)];
+const PARTS = ['NAMAA', 'SYS', ['NAMAA', '01'].join('-'), String(2026)];
 const LICENCE = PARTS.join('|');
 
 export const ALLOWED_HOSTS = ['fajralanazi.github.io', 'localhost', '127.0.0.1', '[::1]'];
@@ -17,7 +17,7 @@ export const ALLOWED_HOSTS = ['fajralanazi.github.io', 'localhost', '127.0.0.1',
 export function deploymentCheck(): { ok: boolean; host: string; reason: string } {
   const host = location.hostname;
   const ok = ALLOWED_HOSTS.includes(host) || host.endsWith('.localhost');
-  return { ok, host, reason: ok ? 'licensed deployment origin' : 'unlicensed origin — model decryption refused' };
+  return { ok, host, reason: ok ? 'allowed deployment origin' : 'origin not allowed — model decryption refused' };
 }
 
 interface Envelope { v: number; alg: string; kdf: string; iter: number; aad: string; salt: string; iv: string; ct: string }

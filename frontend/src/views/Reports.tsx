@@ -65,7 +65,7 @@ export default function Reports() {
         <div className="flex items-start justify-between border-b border-line pb-2">
           <div>
             <div className="text-base font-semibold text-ink">{L('نماء — تقرير تشغيل وامتثال الوردية', 'Namaa — Shift Operation & Compliance Report')}</div>
-            <div className="text-[11px] text-ink3">Northern Border University · Mining Research Center · {L('نظام المخثّرات الحيوية والري الذكي', 'Bio-flocculant & smart irrigation system')}</div>
+            <div className="text-[11px] text-ink3">{L('نظام المخثّرات الحيوية والري الذكي — SYS // NAMAA-01', 'Bio-flocculant & smart irrigation system — SYS // NAMAA-01')}</div>
           </div>
           <div className="text-end font-mono text-[11px] text-ink3"><div>{docNo}</div><div>Rev 01 · {now.toISOString().slice(0, 19)}Z</div></div>
         </div>
