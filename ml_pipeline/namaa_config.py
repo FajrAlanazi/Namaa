@@ -164,8 +164,8 @@ CROPS = {
 }
 
 PLOTS = [
-    {"id": 1, "crop_id": 0, "area_m2": 2000.0, "priority": 1, "planting_doy": 305},
-    {"id": 2, "crop_id": 1, "area_m2": 3000.0, "priority": 2, "planting_doy": 320},
+    {"id": 1, "crop_id": 0, "area_m2": 2000.0, "priority": 1, "planting_doy": 274},
+    {"id": 2, "crop_id": 1, "area_m2": 3000.0, "priority": 2, "planting_doy": 280},
     {"id": 3, "crop_id": 2, "area_m2": 2500.0, "priority": 3, "planting_doy": 1},
 ]
 

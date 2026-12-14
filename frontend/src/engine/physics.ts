@@ -191,12 +191,13 @@ export function irrigationRequirement(cropId: number, et0: number, kc: number, t
   const raw = c.p * taw;
   const dr = Math.max(0, Math.min(taw, 1000 * (fc - thetaPct / 100) * c.zr_m));
   const etc = kc * et0;
-  const stress = Math.max(0, Math.min(1, (c.ndvi_ref - ndvi) / c.ndvi_ref));
+  const ndviExp = ndviFromKc(kc, cropId); // healthy NDVI expected for this growth stage
+  const stress = Math.max(0, Math.min(1, (ndviExp - ndvi) / ndviExp));
   const madTarget = 0.5 * raw * (1 - stress);
   const peff = 0.75 * rain;
   const net = Math.max(0, etc - peff + S.drip.deficit_recovery_fraction * Math.max(0, dr - madTarget));
   const gross = Math.min(S.drip.max_gross_mm_day, net / S.drip.efficiency);
-  return { etc, taw, raw, dr, stress, net, gross, peff, madTarget };
+  return { etc, taw, raw, dr, stress, net, gross, peff, madTarget, ndviExp };
 }
 
 export interface ClimateDay { tmax: number; tmin: number; rh: number; u2: number; rs: number; rain: number; doy: number }

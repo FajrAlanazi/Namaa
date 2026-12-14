@@ -1,17 +1,17 @@
 E1 1 — raw sensor features, LightGBM default: cv=0.99365 test=0.99401
 E1 2 — + domain features (SAR, meq, TDS/EC), LightGBM default: cv=0.99339 test=0.99401
 E1 3 — + MEWA/FAO-29 regulatory-margin features, LightGBM default: cv=0.99978 test=1.00000
-E1 bench LightGBM: cv=0.99960±0.00032 test=1.00000 (6.3s)
-E1 bench XGBoost: cv=0.99409±0.00291 test=0.99630 (5.7s)
-E1 bench CatBoost: cv=0.99396±0.00281 test=0.99559 (14.5s)
-E1 bench RandomForest: cv=0.99890±0.00044 test=0.99841 (9.4s)
-E1 bench ExtraTrees: cv=0.99687±0.00072 test=0.99665 (3.8s)
-E1 bench DeepMLP: cv=0.96696±0.00341 test=0.97003 (8.2s)
-E2 1 — raw climate/soil/spectral features, LightGBM default: cv=0.99217 test=0.99390
-E2 2 — + domain features (ET0 PM, ETc, ET0×(1-NDVI), depletion, RAW), LightGBM default: cv=0.99475 test=0.99667
-E2 bench LightGBM: cv=0.99644 test=0.99820 (10.2s)
-E2 bench XGBoost: cv=0.99529 test=0.99761 (17.2s)
-E2 bench CatBoost: cv=0.99741 test=0.99841 (27.5s)
-E2 bench RandomForest: cv=0.99225 test=0.99340 (36.6s)
-E2 bench ExtraTrees: cv=0.99552 test=0.99601 (13.8s)
-E2 bench DeepMLP: cv=0.99905 test=0.99918 (10.7s)
+E1 bench LightGBM: cv=0.99960±0.00032 test=1.00000 (6.2s)
+E1 bench XGBoost: cv=0.99409±0.00291 test=0.99630 (5.6s)
+E1 bench CatBoost: cv=0.99396±0.00281 test=0.99559 (15.5s)
+E1 bench RandomForest: cv=0.99890±0.00044 test=0.99841 (9.8s)
+E1 bench ExtraTrees: cv=0.99687±0.00072 test=0.99665 (3.7s)
+E1 bench DeepMLP: cv=0.96696±0.00341 test=0.97003 (7.5s)
+E2 1 — raw climate/soil/spectral features, LightGBM default: cv=0.99214 test=0.99297
+E2 2 — + domain features (ET0 PM, ETc, ET0×(1-NDVI), depletion, RAW), LightGBM default: cv=0.99600 test=0.99689
+E2 bench LightGBM: cv=0.99727 test=0.99835 (12.0s)
+E2 bench XGBoost: cv=0.99628 test=0.99739 (19.0s)
+E2 bench CatBoost: cv=0.99770 test=0.99876 (25.9s)
+E2 bench RandomForest: cv=0.99189 test=0.99262 (35.7s)
+E2 bench ExtraTrees: cv=0.99366 test=0.99406 (15.1s)
+E2 bench DeepMLP: cv=0.99903 test=0.99918 (11.0s)

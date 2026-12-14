@@ -173,7 +173,8 @@ def irrigation_requirement(crop_id, et0, kc, theta_pct, ndvi, rain_mm):
     raw = p * taw
     dr = max(0.0, min(taw, 1000 * (fc - theta) * zr))
     etc = kc * et0
-    stress = max(0.0, min(1.0, (c["ndvi_ref"] - ndvi) / c["ndvi_ref"]))
+    ndvi_exp = ndvi_from_kc(kc, crop_id)  # healthy NDVI expected for this growth stage
+    stress = max(0.0, min(1.0, (ndvi_exp - ndvi) / ndvi_exp))
     mad_target = 0.5 * raw * (1 - stress)
     peff = 0.75 * rain_mm
     net = max(0.0, etc - peff + DRIP["deficit_recovery_fraction"] * max(0.0, dr - mad_target))
