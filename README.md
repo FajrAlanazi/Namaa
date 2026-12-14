@@ -165,7 +165,7 @@ flowchart LR
 97.3% من تنبؤات الاختبار تقع ضمن ±0.5 مم/يوم.
 
 ### التطابق بين Python والمتصفح
-يُشغَّل الأمر `npm run test:parity`. النماذج المشفّرة نفسها التي تُشحن للمتصفح تعطي:
+اختبار التطابق الآلي (`frontend/scripts/parity-test.mjs`) يثبت أن النماذج المشفّرة نفسها التي تُشحن للمتصفح تعطي:
 - **المحرّك 1:** تطابقاً 300/300، بفرق احتمالات ≈ 10⁻²¹.
 - **المحرّك 2:** فرقاً أقصى ≈ 10⁻¹⁴ مم.
 
@@ -175,27 +175,7 @@ flowchart LR
 
 ---
 
-## 5. التشغيل
-```bash
-# 1) خط الذكاء الاصطناعي (اختياري — المخرجات موجودة في المستودع)
-cd ml_pipeline && pip install -r requirements.txt && ./run_pipeline.sh
-# 2) الواجهة
-cd frontend && npm ci && npm run dev        # تطوير
-npm run build && npm run preview             # نسخة الإنتاج
-npm run test:parity                          # تحقق تطابق الفيزياء والنماذج بين Python و TypeScript
-```
-
-**الدخول:**
-- زر «دخول تجريبي فوري» (بدور مهندس عمليات).
-- أو الحسابات التجريبية: `operator / Namaa@Op2026`، و`engineer / Namaa@Eng2026`، و`admin / Namaa@Admin2026`.
-
-**العمل دون إنترنت:** افتح الرابط مرة واحدة، ثم اختر «إضافة إلى الشاشة الرئيسية».
-
-**النشر:** يتم تلقائياً على GitHub Pages عبر `.github/workflows/deploy.yml` مع كل رفع إلى الفرع `main`.
-
----
-
-## 6. الملاءمة للتعدين والصناعة السعودية
+## 5. الملاءمة للتعدين والصناعة السعودية
 - **مواقع الفوسفات بالحدود الشمالية (وعد الشمال، الجلاميد):** يُركَّب النظام على دائرة المُكثِّف القائمة كوحدة جرعات وقياس إضافية.
 - **المدن الصناعية (مدن):** المنطق نفسه يصلح لتدوير مياه العمليات نحو الري، بتعديل جدول الحدود فقط.
 - **رؤية 2030 والاقتصاد الدائري للمياه:** يخفّض سحب المياه الجوفية غير المتجددة.
@@ -203,7 +183,7 @@ npm run test:parity                          # تحقق تطابق الفيزي�
 
 ---
 
-## 7. خطة الهاردوير لإثبات المفهوم (PoC)
+## 6. خطة الهاردوير لإثبات المفهوم (PoC)
 | المكوّن | الاختيار | الواجهة |
 |---|---|---|
 | البوابة | **ESP32-S3-DevKitC-1** (وحدة ESP32-S3-WROOM-1، Wi-Fi + BLE 5) | RS485 عبر MAX3485، وI²C، وMQTT، وLoRaWAN اختياري |
@@ -217,14 +197,14 @@ npm run test:parity                          # تحقق تطابق الفيزي�
 
 ---
 
-## 8. ملفات التوثيق
+## 7. ملفات التوثيق
 - [`docs/SOURCES_AND_ARCHITECTURE.md`](docs/SOURCES_AND_ARCHITECTURE.md) — المصادر، والنسب، والخوارزميات، ولغات البرمجة، والأمن.
 - [`docs/HARDWARE_IOT_ROADMAP.md`](docs/HARDWARE_IOT_ROADMAP.md) — الدليل الهندسي للهاردوير وتوصيلات ESP32.
 - [`docs/USER_MANUAL_DETAILED.md`](docs/USER_MANUAL_DETAILED.md) — شرح كل شاشة وكل خانة.
 
 ---
 
-## 9. قائمة المصادر والمراجع العلمية والتنظيمية (References)
+## 8. قائمة المصادر والمراجع العلمية والتنظيمية (References)
 
 ### أ. أبحاث المخثّرات الحيوية واسترجاع مياه مخلفات الفوسفات
 1. Ettoumi, M., Jouini, M., El-bahi, A., Bergani, A., Taha, Y., Khalil, A., & Benzaazoua, M. (2025). *Extraction and application of flaxseed-derived bioflocculants for phosphate tailings densification.* **Journal of Water Process Engineering, 75**, 108001. DOI: [10.1016/j.jwpe.2025.108001](https://doi.org/10.1016/j.jwpe.2025.108001)
